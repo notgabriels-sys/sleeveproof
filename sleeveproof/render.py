@@ -37,10 +37,14 @@ def _format_bytes(count: int) -> str:
 
 
 def _truncate(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, width: int) -> str:
+    if width <= 0:
+        return ""
     if draw.textlength(text, font=font) <= width:
         return text
 
     suffix = "…"
+    if draw.textlength(suffix, font=font) > width:
+        return ""
     clipped = text
     while clipped and draw.textlength(clipped + suffix, font=font) > width:
         clipped = clipped[:-1]
@@ -72,7 +76,7 @@ def render_page(
     image = Image.new("RGB", _page_size(config), background)
     drawing = ImageDraw.Draw(image)
     title_font = ImageFont.load_default(size=20)
-    label_font = ImageFont.load_default(size=14)
+    label_font = ImageFont.load_default(size=12 if config.thumb_size < 160 else 14)
 
     drawing.text((_MARGIN, 28), title, fill=label_colour, font=title_font)
 
@@ -92,11 +96,29 @@ def render_page(
             ),
         )
 
-        sequence = f"{placement.page:02d}-{placement.row * config.columns + placement.column + 1:02d}"
-        filename = _truncate(drawing, placement.variant.relative_path.as_posix(), label_font, config.thumb_size)
-        metadata = f"{placement.variant.width}×{placement.variant.height} · {_format_bytes(placement.variant.bytes)}"
-        drawing.text((x, y + config.thumb_size + 8), f"{sequence}  {filename}", fill=label_colour, font=label_font)
-        drawing.text((x, y + config.thumb_size + 31), metadata, fill=label_colour, font=label_font)
+        sequence = f"{placement.page:02d}-{placement.row * config.columns + placement.column + 1:02d}  "
+        filename_width = int(config.thumb_size - drawing.textlength(sequence, font=label_font) - 1)
+        filename = _truncate(
+            drawing,
+            placement.variant.relative_path.as_posix(),
+            label_font,
+            filename_width,
+        )
+        dimensions = _truncate(
+            drawing,
+            f"{placement.variant.width}×{placement.variant.height}",
+            label_font,
+            config.thumb_size - 1,
+        )
+        source_size = _truncate(
+            drawing,
+            _format_bytes(placement.variant.bytes),
+            label_font,
+            config.thumb_size - 1,
+        )
+        label_y = y + config.thumb_size + 7
+        drawing.text((x, label_y), f"{sequence}{filename}", fill=label_colour, font=label_font)
+        drawing.text((x, label_y + 21), dimensions, fill=label_colour, font=label_font)
+        drawing.text((x, label_y + 42), source_size, fill=label_colour, font=label_font)
 
     return image
-
