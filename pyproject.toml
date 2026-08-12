@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sleeveproof"
+version = "0.1.0"
+description = "Build labelled contact-sheet packs from cover-art variants."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+sleeveproof = "sleeveproof.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sleeveproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
