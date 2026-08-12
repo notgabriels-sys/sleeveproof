@@ -86,4 +86,3 @@ def test_build_rejects_a_folder_with_no_readable_supported_images(tmp_path):
         build_proof(source, output, title="Test", config=RenderConfig(thumb_size=96))
 
     assert not output.exists()
-

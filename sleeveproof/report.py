@@ -109,4 +109,3 @@ def write_reports(
     else:
         lines.append("None.")
     (output_dir / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-

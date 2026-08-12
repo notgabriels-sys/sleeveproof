@@ -106,4 +106,3 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(warning, file=sys.stderr)
     print(f"Output: {result.output_dir}")
     return 0
-

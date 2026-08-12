@@ -31,4 +31,3 @@ def make_image():
         return path
 
     return _make_image
-

@@ -47,4 +47,3 @@ def test_cli_rejects_non_hex_colour_values(tmp_path, capsys, make_image):
     captured = capsys.readouterr()
     assert code == 2
     assert "background" in captured.err
-

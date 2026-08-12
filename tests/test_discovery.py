@@ -31,4 +31,3 @@ def test_discover_variants_skips_corrupt_and_unsupported_files(tmp_path, make_im
 
     assert [item.relative_path.name for item in result.variants] == ["usable.png"]
     assert any("broken.jpg" in warning for warning in result.warnings)
-

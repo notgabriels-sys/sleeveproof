@@ -35,4 +35,3 @@ class DiscoveryResult:
 
     variants: tuple[Variant, ...]
     warnings: tuple[str, ...]
-

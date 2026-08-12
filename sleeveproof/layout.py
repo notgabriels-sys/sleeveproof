@@ -33,4 +33,3 @@ def paginate(variants: tuple[Variant, ...], config: RenderConfig) -> tuple[Place
         )
         for index, variant in enumerate(variants)
     )
-

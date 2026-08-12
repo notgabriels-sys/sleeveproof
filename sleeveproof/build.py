@@ -110,4 +110,3 @@ def build_proof(
         variants=discovery.variants,
         warnings=discovery.warnings,
     )
-

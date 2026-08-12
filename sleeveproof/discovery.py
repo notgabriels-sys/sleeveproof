@@ -63,4 +63,3 @@ def discover_variants(input_dir: Path) -> DiscoveryResult:
         )
 
     return DiscoveryResult(variants=tuple(variants), warnings=tuple(warnings))
-

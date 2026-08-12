@@ -24,4 +24,3 @@ def test_paginate_starts_a_second_page_after_default_capacity():
     assert placements[19].page == 1
     assert placements[20].page == 2
     assert (placements[20].row, placements[20].column) == (0, 0)
-
